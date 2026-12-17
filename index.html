@@ -281,6 +281,11 @@ body.nav::after{content:"";position:fixed;inset:0;z-index:65;background:#050b1c9
 @media(min-width:961px){.det{align-items:start}.det .im{position:sticky;top:0;height:min(calc(100vh - 36px),880px);align-self:start}.det .im img{height:100%}}
 #inq .btn{white-space:nowrap}
 @media(max-width:560px){#inq .row{flex-wrap:wrap}#inq .row .btn.p{flex:1 1 100%}}
+.shd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:30px 0 14px}.shd h2{margin:0;font-size:22px}
+.dlb{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#12b76a,#078a4e);box-shadow:0 8px 18px -8px #078a4ecc}
+.tnr{align-items:center;gap:14px;color:inherit;text-decoration:none;transition:transform .2s}.tnr:hover{transform:translateY(-2px)}
+@media(max-width:560px){.shd h2{font-size:18px}.tnr{flex-wrap:wrap}}
+.shd .btn{white-space:nowrap;flex:none}
 </style></head><body>
 <div class="app"><aside class="sb"><a class="brand" href="#feed"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2a93b"/></linearGradient></defs><ellipse cx="24" cy="24" rx="19" ry="12" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-25 24 24)"/><path d="M7 33C12 13 31 6 42 10" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round"/></svg><span><b>ONB</b><small>Ovde nastaje biznis</small></span></a>
 <nav class="nav" id="nav"></nav>
@@ -334,7 +339,7 @@ const T=D.t.map(r=>({id:id++,t:'t',c:r[0],title:r[1],buyer:r[2],city:r[3],kind:{
 const IX=JSON.parse(document.getElementById('imgx').textContent);const IP=k=>(IX[k]||[]).map(f=>'img/env/'+f);
 const RK={};[...M,...N].forEach(x=>{const r=RK[x.k]=(RK[x.k]||0);const a=IP(x.k);x.img=a.length?a[r%a.length]:null;RK[x.k]=r+1});
 const SP={};Object.keys(IX).forEach(k=>SP[k]=IP(k).slice(RK[k]||0));
-const spare=k=>{const a=SP[k]&&SP[k].length?SP[k]:SP.post;return a.length?a.shift():pic(k,0)};
+const spare=k=>{for(const c of [k,'post',...Object.keys(SP)])if(SP[c]&&SP[c].length)return SP[c].shift();return pic(k,0)};
 const im=x=>x.img||pic(x.k,x.id);
 Object.assign(PH,{job:IP('job').length?IP('job'):PH.job});
 const DFK={'Gradex d.o.o.':'dizalica','MetalPro GmbH':'lim','AgroTrade d.o.o.':'zem','LogiTrans d.o.o.':'prikolica','EcoBuild d.o.o.':'ured','Alpina Bau AG':'utovarivac','Drina Beton d.o.o.':'hala','Adria Energy d.o.o.':'zem','Vardar Logistic DOOEL':'hala','Lovćen Invest d.o.o.':'ured'};
@@ -379,11 +384,11 @@ const REQ0=[{f:4,why:'Podizvođač',note:'Pratimo vaš projekat u Minhenu. Radim
 if(!S.conn.inc){S.conn={inc:REQ0.map(r=>({...r,st:'new'})),out:{},mine:[0,1,3,7].map(i=>DF[i].n)};}
 if(!S.msgs)S.msgs={'Gradex d.o.o.':[{me:0,t:'Dobar dan, videli smo da tražite podizvođače za fasadu. Možete li poslati specifikaciju?',h:'09:12'},{me:1,t:'Naravno, šaljemo do kraja dana. Koliko ljudi imate na raspolaganju?',h:'09:30'},{me:0,t:'Imamo dve ekipe po 8 ljudi, a krenuti možemo od 10. januara.',h:'09:41'}],'LogiTrans d.o.o.':[{me:0,t:'Imamo slobodan kamion za vaš transport opreme za Rotterdam 7. januara.',h:'juče'}],'MetalPro GmbH':[{me:1,t:'Da li biste mogli da izradite 40 čeličnih nosača po crtežu?',h:'pon'},{me:0,t:'Možemo, rok je 3 nedelje. Šaljem ponudu.',h:'pon'}]};
 // ---- routes
-const R={feed:'Feed',mreza:'Moja mreža',poruke:'Poruke',masine:'Mašine i oprema',jobs:'Jobs',nekretnine:'Nekretnine',tenderi:'Tenderi i projekti',dogadjaji:'Događaji',statistika:'Statistika',profil:'Profil firme'};
-const NAV=[['feed','home'],['mreza','net'],['poruke','msg'],['masine','mach'],['jobs','job'],['nekretnine','re'],['tenderi','ten'],['dogadjaji','ev'],['statistika','stat']];
+const R={feed:'Feed',ponude:'Poslovne ponude',mreza:'Moja mreža',poruke:'Poruke',masine:'Mašine i oprema',jobs:'Jobs',nekretnine:'Nekretnine',tenderi:'Tenderi i projekti',dogadjaji:'Događaji',statistika:'Statistika',profil:'Profil firme'};
+const NAV=[['feed','home'],['mreza','net'],['poruke','msg'],['ponude','star'],['masine','mach'],['jobs','job'],['nekretnine','re'],['tenderi','ten'],['dogadjaji','ev'],['statistika','stat']];
 const cnt=k=>({mreza:S.conn.inc.filter(r=>r.st==='new').length||'',poruke:3,masine:M.length,jobs:J.length,nekretnine:N.length,tenderi:T.length}[k]||'');
-const drawNav=()=>{const cur=route();$('#nav').innerHTML=NAV.map(([k,i],n)=>(n===3?'<h5>Prilike</h5>':n===7?'<h5>Više</h5>':'')+`<a href="#${k}" class="${cur===k?'on':''}">${ic(i)}<span>${R[k]}</span>${cnt(k)?`<span class="c ${k==='mreza'||k==='poruke'?'hot':''}">${cnt(k)}</span>`:''}</a>`).join('');
-$('#bn').innerHTML=[['feed','home'],['mreza','net'],['masine','mach'],['jobs','job'],['poruke','msg']].map(([k,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i)}${{feed:'Feed',mreza:'Mreža',masine:'Mašine',jobs:'Jobs',poruke:'Poruke'}[k]}</a>`).join('')+`<button type="button" data-menu class="${['nekretnine','tenderi','dogadjaji','statistika','profil'].includes(cur)?'on':''}">${ic('menu')}Više</button>`};
+const drawNav=()=>{const cur=route();$('#nav').innerHTML=NAV.map(([k,i],n)=>(n===3?'<h5>Prilike</h5>':n===8?'<h5>Više</h5>':'')+`<a href="#${k}" class="${cur===k?'on':''}">${ic(i)}<span>${R[k]}</span>${cnt(k)?`<span class="c ${k==='mreza'||k==='poruke'?'hot':''}">${cnt(k)}</span>`:''}</a>`).join('');
+$('#bn').innerHTML=[['feed','home'],['mreza','net'],['masine','mach'],['jobs','job'],['poruke','msg']].map(([k,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i)}${{feed:'Feed',mreza:'Mreža',masine:'Mašine',jobs:'Jobs',poruke:'Poruke'}[k]}</a>`).join('')+`<button type="button" data-menu class="${['ponude','nekretnine','tenderi','dogadjaji','statistika','profil'].includes(cur)?'on':''}">${ic('menu')}Više</button>`};
 const route=()=>{const h=location.hash.slice(1);return R[h]?h:'feed'};
 let PROF=null;
 // ---- components
@@ -407,12 +412,22 @@ const F={t:'',c:'',k:'',q:'',n:30,sort:''};
 const mix=()=>{const out=[];const m=[...M],j=[...J],n=[...N],p=[...S.posts];const pat='pmmjpmnmjmpmmnj';let i=0;while(m.length||j.length||n.length||p.length){const t=pat[i++%pat.length];const s={p,m,j,n}[t];const a=s.length?s:[p,m,j,n].find(z=>z.length);out.push(a.shift())}const ago=['pre 3 min','pre 9 min','pre 20 min','pre 35 min','pre 1 h','pre 2 h','pre 3 h','pre 5 h','pre 7 h','juče','juče','pre 2 dana','pre 3 dana'];out.forEach((x,i)=>{if(!x.txt)x.ago=ago[Math.min(Math.floor(i/14),ago.length-1)]});return out};
 let FEED=mix();
 const tileSet=[['','Sve objave','home'],['p','Objave firmi','bld'],['m','Mašine i oprema','mach'],['j','Jobs','job'],['n','Nekretnine','re'],['t','Tenderi','ten'],['ev','Događaji','ev']];
-const bizTop=()=>{const ks=['bager','viljuskar','kamion','platforma','dizalica','cnc','traktor','kompresor'];const of=ks.map(k=>M.findLast(x=>x.k===k)).filter(Boolean);of.splice(2,0,N.findLast(x=>x.k==='hala'));if(T[0])of.splice(5,0,T[0]);
-const inc=S.conn.inc.filter(r=>r.st==='new');const sug=DF.filter(f=>!S.conn.mine.includes(f.n)&&!S.conn.out[f.n]&&!S.conn.inc.some(r=>DF[r.f].n===f.n));
-return `<section class="card biz"><div class="bh"><div><span class="kick">${ic('star')}Poslovne ponude</span><h2>Ponude za vašu firmu danas</h2></div><a class="btn t sm" href="#masine">Sve ponude →</a></div>
-<div class="hs">${of.map(x=>x.t==='t'?`<a class="oc" href="#tenderi"><div class="im ten"><span class="ti">${ic('ten')}</span><span class="pr">${x.val?fmt(x.val,x.cur):'Tender'}</span></div><div class="bd"><span class="tg b">Tender · ${e(C[x.c]||x.c)}</span><b>${e(x.title)}</b><span class="xs mut">${e(x.buyer)}</span></div></a>`:`<button class="oc" data-open="${x.id}"><div class="im"><img src="${im(x)}" alt="" loading="lazy"><span class="pr">${fmt(x.price,x.cur)}</span></div><div class="bd"><span class="tg b">${x.t==='n'?e(x.b):'Mašina'} · ${e(C[x.c]||x.c)}</span><b>${e(x.title||x.b+' '+(x.m2?x.m2+' m²':''))}</b><span class="xs mut">${e(x.firm)}</span></div></button>`).join('')}</div></section>
-<section class="card biz"><div class="bh"><div><span class="kick">${ic('net')}Umrežavanje</span><h2>Povežite se sa firmama</h2></div><a class="btn t sm" href="#mreza">Moja mreža →</a></div>
+const bizNet=()=>{const inc=S.conn.inc.filter(r=>r.st==='new');const sug=DF.filter(f=>!S.conn.mine.includes(f.n)&&!S.conn.out[f.n]&&!S.conn.inc.some(r=>DF[r.f].n===f.n));
+return `<section class="card biz"><div class="bh"><div><span class="kick">${ic('net')}Umrežavanje</span><h2>Povežite se sa firmama</h2></div><a class="btn t sm" href="#mreza">Moja mreža →</a></div>
 <div class="hs">${inc.map(r=>fx(DF[r.f].n,e(DF[r.f].ind)+' · '+e(DF[r.f].city),`<span class="tg">Želi saradnju: ${e(r.why)}</span>`,r.note,`<button class="btn sm p" data-acc="${r.f}">${ic('chk')}Prihvati</button>`,'new')).join('')}${sug.map(f=>fx(f.n,e(f.ind)+' · '+e(f.city),`<span class="tg">Preporuka za vas</span>`,'',`<button class="btn sm gl" data-conn="${e(f.n)}">${ic('plus')}Poveži se</button>`)).join('')}</div><p class="xs mut" style="margin:10px 0 0">Firme u umrežavanju su demo primeri.</p></section>`};
+const vPon=()=>{const sc=x=>{const a=CATM[x.k]||[];const md=med(a);return md?(eur(x)-md)/md:0};
+const deals=M.filter(x=>CATM[x.k]&&CATM[x.k].length>=5&&x.price>0).map(x=>[x,sc(x)]).filter(z=>z[1]<=-.15&&z[1]>=-.5).sort((a,b)=>a[1]-b[1]);
+const pickD=[];const seenK={};for(const [x,s] of deals){if((seenK[x.k]||0)<2){pickD.push([x,s]);seenK[x.k]=(seenK[x.k]||0)+1}if(pickD.length>=12)break}
+const nm=Object.fromEntries(['hala','ured','zem'].map(k=>[k,med(N.filter(z=>z.k===k&&z.m2).map(z=>z.price/z.m2))]));
+const re=N.filter(z=>z.m2&&z.m2<50000&&nm[z.k]).map(z=>[z,(z.price/z.m2-nm[z.k])/nm[z.k]]).filter(z=>z[1]<=-.1&&z[1]>=-.6).sort((a,b)=>a[1]-b[1]).slice(0,6);
+const now=new Date();const tn=T.filter(x=>x.due).map(x=>[x,Math.ceil((new Date(x.due+'T12:00')-now)/864e5)]).filter(z=>z[1]>=0).sort((a,b)=>a[1]-b[1]).slice(0,6);
+const card=([x,s])=>`<button class="mc" data-open="${x.id}"><div class="im"><img src="${im(x)}" alt="" loading="lazy"><span class="pr">${fmt(x.price,x.cur||'EUR')}</span><span class="dlb">${Math.round(s*100)}% od medijane</span></div><div class="bd"><span class="xs mut">${e(x.b)} · ${e(C[x.c])}</span><h3>${e(x.title||x.b)}</h3><span class="row xs mut" style="margin-top:6px">${avs(x.firm,'s')}${e(x.firm)}</span></div></button>`;
+return `<div class="hero"><img src="${H('ponude','post')}" alt=""><h1>Poslovne ponude</h1><p>Najbolje prilike dana: mašine i nekretnine ispod tržišne cene i tenderi kojima uskoro ističe rok. ONB ih bira automatski, poređenjem sa svim oglasima iste vrste.</p><div class="kpis"><div class="kpi"><div class="num">${deals.length}</div><span>mašina 15–50% ispod medijane</span></div><div class="kpi"><div class="num">${re.length}</div><span>izdvojenih nekretnina</span></div><div class="kpi"><div class="num">${tn.length}</div><span>tendera sa najbližim rokom</span></div></div></div>
+<div class="shd"><h2>Mašine i vozila ispod tržišne cene</h2><a class="btn t sm" href="#masine">Sve mašine →</a></div><div class="mkt">${pickD.map(card).join('')}</div>
+<div class="shd"><h2>Izdvojene nekretnine</h2><a class="btn t sm" href="#nekretnine">Sve nekretnine →</a></div><div class="mkt">${re.map(card).join('')}</div>
+<div class="shd"><h2>Tenderi: rok uskoro</h2><a class="btn t sm" href="#tenderi">Svi tenderi →</a></div><div class="col">${tn.map(([x,d])=>`<a class="card row w tnr" href="#tenderi"><div class="dt" style="background:var(--blS);color:var(--bl)"><b>${e(x.c)}</b>${e(x.kind.split(' ')[0])}</div><div class="sp" style="min-width:200px"><b>${e(x.title)}</b><div class="sm mut">${e(x.buyer)}</div></div><span class="tg ${d<14?'o':'g'}">još ${d} dana</span></a>`).join('')}</div>
+<p class="xs mut" style="margin-top:18px">Izbor je automatski: cena oglasa poređena je sa medijanom svih oglasa iste vrste na ONB. Proverite stanje i uslove u originalnom oglasu.</p>`};
+
 const vFeed=()=>{
 let L=FEED.filter(x=>(!F.t||(F.t==='p'?!!x.txt:x.t===F.t))&&(!F.c||x.c===F.c||x.txt));
 if(F.q){const q=F.q.toLowerCase();L=L.filter(x=>((x.title||'')+(x.txt||'')+(x.firm||'')+(x.b||'')).toLowerCase().includes(q))}
@@ -422,7 +437,7 @@ return `<div class="grid2"><div class="col">
 <div class="card compose"><div class="row">${avs(ME_.name)}<button class="in" data-compose="p">Podelite novost, projekat ili poslovnu priliku…</button></div><div class="ca"><button data-compose="img">${ic('img')}Foto</button><button data-compose="m">${ic('mach')}Oglas mašine</button><button data-compose="j">${ic('job')}Posao</button><button data-compose="t">${ic('ten')}Projekat</button><button data-compose="ev">${ic('ev')}Događaj</button></div></div>
 <div class="tiles">${tileSet.map(t=>`<button class="tile ${F.t===t[0]?'on':''}" data-tile="${t[0]}">${ic(t[2])}${t[1]}</button>`).join('')}</div>
 <div class="fl"><select id="fc" aria-label="Zemlja"><option value="">Sve zemlje</option>${Object.entries(C).map(([k,v])=>`<option value="${k}" ${F.c===k?'selected':''}>${v}</option>`).join('')}</select></div>
-${!F.t&&!F.q?bizTop():''}
+${!F.t&&!F.q?bizNet():''}
 ${L.slice(0,F.n).map(x=>x.txt?pcard(x):lcard(x)).join('')||'<div class="card mut">Nema objava za ove filtere.</div>'}
 ${L.length>F.n?`<button class="btn p more" data-more>Učitaj još (${L.length-F.n})</button>`:''}
 </div><aside class="col rr sticky">
@@ -485,7 +500,7 @@ return `<div class="cover">${cov(n)?`<img src="${cov(n)}" alt="">`:''}</div><div
 <div class="kpis" style="color:var(--ink)">${[[own.length||posts.length*3,'aktivnih oglasa'],[mine?S.conn.mine.length:12+hue(n)%40,'poslovnih veza'],[mine?'4.812':nf(300+hue(n)*7),'pregleda, 30 dana'],['98%','odgovara na upite']].map(r=>`<div class="kpi" style="background:var(--card2);border-color:var(--line)"><div class="num" style="color:var(--bl)">${r[0]}</div><span class="mut">${r[1]}</span></div>`).join('')}</div></div>
 <div class="grid2"><div class="col">${own.length?`<h2>Oglasi (${own.length})</h2><div class="mkt">${own.map(x=>`<button class="mc" data-open="${x.id}"><div class="im"><img src="${(x.t==='j'?pic('job',x.id):im(x))}" alt="" loading="lazy">${x.price?`<span class="pr">${fmt(x.price,x.cur)}</span>`:''}</div><div class="bd"><span class="xs mut">${e(x.b)}</span><h3>${e(x.title)}</h3></div></button>`).join('')}</div>`:''}${posts.map(pcard).join('')}${!own.length&&!posts.length?'<div class="card mut">Firma još nema objava.</div>':''}</div>
 <aside class="col rr"><div class="card"><h2>O firmi</h2><p class="sm mut">${df||mine?'Porodična firma sa 20 godina iskustva, 140 zaposlenih i projektima u 6 zemalja. Ovaj opis je demo tekst.':'Profil je automatski napravljen iz javnih oglasa sa sajta '+e(host(own[0]?.url||''))+'. Firma može da ga preuzme i dopuni.'}</p><div class="row w" style="gap:6px"><span class="tg b">${e(f.ind)}</span><span class="tg">${ic('pin')}${e(f.city)}</span></div></div>${!df&&!mine?`<div class="card" style="background:var(--goldS)"><h2>Ovo je vaša firma?</h2><p class="sm mut">Preuzmite profil besplatno i odgovarajte na upite direktno.</p><button class="btn gold" data-claim>Preuzmi profil</button></div>`:''}</aside></div>`};
-const V={feed:vFeed,mreza:vNet,poruke:vMsg,masine:vMkt,jobs:vJobs,nekretnine:vRe,tenderi:vTen,dogadjaji:vEv,statistika:vStat,profil:vProf};
+const V={feed:vFeed,ponude:vPon,mreza:vNet,poruke:vMsg,masine:vMkt,jobs:vJobs,nekretnine:vRe,tenderi:vTen,dogadjaji:vEv,statistika:vStat,profil:vProf};
 const render=(top)=>{const r=route();drawNav();$('#view').innerHTML=V[r]();document.title=R[r]+' · ONB';if(top)window.scrollTo({top:0});if(r==='poruke'){const b=$('#chb');if(b)b.scrollTop=1e6}};
 // ---- detail dialog
 const dlg=$('#dlg');
@@ -560,7 +575,7 @@ dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
 // notifications
 $('#pop').innerHTML=`<div style="padding:10px 12px"><h2 style="margin:0">Obaveštenja</h2></div>`+[['EcoBuild d.o.o.','vam je poslala zahtev za povezivanje','pre 5 min',1],['Gradex d.o.o.','je odgovorio na vašu poruku','pre 20 min',1],['ONB','Novi tender u vašoj branši: radovi na mostu, Bavarska','pre 1 h',1],['MetalPro GmbH','je komentarisao vašu objavu','pre 3 h',0],['ONB','Cena bagera iz vaše pretrage je pala za 6%','juče',0]].map(n=>`<div class="li">${avs(n[0],'s')}<div class="sp sm"><b style="display:inline">${e(n[0])}</b> ${e(n[1])}<div class="xs mut">${n[2]}</div></div>${n[3]?'<span class="dot"></span>':''}</div>`).join('')+'<p class="xs mut" style="padding:0 12px">Demo obaveštenja.</p>';
 window.addEventListener('hashchange',()=>{document.body.classList.remove('nav');if(dlg.open)dlg.close();$('#pop').classList.remove('open');render(1)});
-['side','mreza','masine','jobs','nek','ten','dog','stat'].forEach((n,i)=>H(n,['solar','post','kompresor','job','hala','post','post','post'][i]));DF.forEach(f=>cov(f.n));[...new Set(M.map(x=>x.firm))].slice(0,12).forEach(cov);
+['ponude','side','mreza','masine','jobs','nek','ten','dog','stat'].forEach((n,i)=>H(n,['post','solar','post','kompresor','job','hala','post','post','post'][i]));DF.forEach(f=>cov(f.n));[...new Set(M.map(x=>x.firm))].slice(0,12).forEach(cov);
 render();
 }
 </script></body></html>
