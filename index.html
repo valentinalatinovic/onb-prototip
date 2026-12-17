@@ -216,6 +216,25 @@ dialog::backdrop{background:#030a1ecc;backdrop-filter:blur(5px)}
 .det .sp4{margin:0}.sp4>div:last-child:nth-child(odd){grid-column:1/-1}
 .bh .btn{white-space:nowrap;flex:none}
 @media(max-width:760px){.biz .bh h2{font-size:19px;line-height:1.25}.biz .bh{gap:10px;align-items:flex-end}.oc{flex-basis:76vw}.fc{flex-basis:70vw}.hs{padding:4px 16px 8px;scroll-padding:0 16px}.det .im{max-height:38vh}.ops p{font-size:15px}}
+.tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+@media(max-width:640px){
+.req{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 14px;align-items:start;padding:16px}
+.req>.av{grid-column:1;grid-row:1}
+.req>.sp{grid-column:2;min-width:0}
+.req .note{grid-column:1/-1;margin:4px 0 0}
+.req>.row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.req>.row .btn{width:100%;justify-content:center;min-height:46px}
+}
+.bb.me{width:auto;height:auto;display:block;place-items:normal;border-radius:18px 18px 6px 18px;box-shadow:0 8px 20px -10px #0b3ac499;font-weight:400;font-family:inherit}
+@media(max-width:640px){
+.prof>.row{flex-wrap:wrap;align-items:flex-start!important;gap:12px}
+.prof>.row>.sp{flex:1 1 100%;padding-top:4px!important;min-width:0}
+.prof>.row>.sp h1{font-size:24px!important;line-height:1.2}
+.prof>.row>.btn{flex:1 1 auto;justify-content:center}
+.bb{max-width:84%}
+}
+.prof .av.l{position:relative;z-index:2}
+@media(max-width:640px){.req>.row .btn.t{border:1px solid var(--line);background:var(--card)}}
 </style></head><body>
 <div class="app"><aside class="sb"><a class="brand" href="#feed"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2a93b"/></linearGradient></defs><ellipse cx="24" cy="24" rx="19" ry="12" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-25 24 24)"/><path d="M7 33C12 13 31 6 42 10" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round"/></svg><span><b>ONB</b><small>Ovde nastaje biznis</small></span></a>
 <nav class="nav" id="nav"></nav>
