@@ -262,7 +262,7 @@ let id=0;
 const pretty=d=>d.replace(/^www\./,'').replace(/\.(co\.at|[a-z]{2,4})$/,'').split(/[-.]/).filter(Boolean).map(w=>w.length<=3&&/^(nv|bv|cnc|vvs|dk|it|ag)$/i.test(w)?w.toUpperCase():w[0].toUpperCase()+w.slice(1)).join(' ');
 const M=D.m.map((r,i)=>({id:id++,t:'m',url:r[0],c:r[1],firm:pretty(r[2]),dom:r[2],o:(D.o||[])[i],title:r[3],y:r[4],h:r[5],km:r[6],kw:r[7],price:r[8],cur:r[9],loc:r[10],b:r[11],k:r[12]}));
 const J=D.j.map(r=>({id:id++,t:'j',firm:r[0],c:r[1],title:r[2],b:r[3],loc:r[4],url:r[5]}));
-const N=D.n.map(r=>({id:id++,t:'n',url:r[0],c:r[1],b:r[2],price:r[3],m2:r[4],firm:r[5],loc:r[6],cur:'EUR',k:r[2].startsWith('Hala')?'hala':r[2].includes('emlji')?'zem':'ured'}));
+const N=D.n.map(r=>({id:id++,t:'n',url:r[0],c:r[1],b:r[2],price:r[3],m2:r[4],firm:r[5],loc:r[6],cur:'EUR',title:r[2]+', '+r[4].toLocaleString('de-DE')+' m²',k:r[2].startsWith('Hala')?'hala':r[2].includes('emlji')?'zem':'ured'}));
 [...M,...J,...N].forEach(x=>{const d=ldom(x.url);if(d&&!FD[x.firm])FD[x.firm]=d});
 const T=D.t.map(r=>({id:id++,t:'t',c:r[0],title:r[1],buyer:r[2],city:r[3],kind:{works:'Radovi',supplies:'Nabavka robe',services:'Usluge'}[r[4]]||r[4]||'Ugovor',val:+r[5]||0,cur:r[6]||'EUR',due:r[7],url:r[8],src:r[9]}));
 
