@@ -384,6 +384,8 @@ body.nav::after{content:"";position:fixed;inset:0;z-index:65;background:#050b1c9
 /* solid status-bar strip for iOS (v7) */
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#1d4ed8;z-index:60;pointer-events:none}
 html{background-color:#1d4ed8}body{background-color:var(--bg);min-height:100vh}
+/* iOS 26 edge tint samples page background: make it blue, content keeps light bg (v8) */
+html,body{background-color:#1d4ed8!important}.app{background:var(--bg)}
 </style></head><body>
 <div class="sbar" aria-hidden="true"></div><script>try{var t=localStorage.getItem("onbT");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><div class="app"><aside class="sb"><a class="brand" href="#feed"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#1238b8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lgA)"/><path d="M28.93 16.75A9.5 9.5 0 1 1 23.25 11.07" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><circle cx="27.3" cy="12.7" r="3.3" fill="#ffc24d"/></svg><span><b>ONB</b><small>Ovde nastaje biznis</small></span></a>
 <nav class="nav" id="nav"></nav>
