@@ -374,6 +374,10 @@ body.nav::after{content:"";position:fixed;inset:0;z-index:65;background:#050b1c9
 
 .cmp2 .in .ml{display:none}@media(max-width:560px){.cmp2 .in .dl{display:none}.cmp2 .in .ml{display:inline}}
 @media(max-width:560px){.cmp2{padding:10px 12px}.cmp2 .row>:first-child:not(.in){display:none}.cmp2 .in{padding-left:14px;text-align:left}}
+/* iOS home-screen: keep top bar below status bar, solid (v5) */
+.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:960px){.top{padding-top:calc(10px + env(safe-area-inset-top))!important}.sub{top:calc(64px + env(safe-area-inset-top))}}
+@media(max-width:560px){.sub{top:calc(118px + env(safe-area-inset-top))}}
 </style></head><body>
 <script>try{var t=localStorage.getItem("onbT");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><div class="app"><aside class="sb"><a class="brand" href="#feed"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#1238b8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lgA)"/><path d="M28.93 16.75A9.5 9.5 0 1 1 23.25 11.07" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><circle cx="27.3" cy="12.7" r="3.3" fill="#ffc24d"/></svg><span><b>ONB</b><small>Ovde nastaje biznis</small></span></a>
 <nav class="nav" id="nav"></nav>
