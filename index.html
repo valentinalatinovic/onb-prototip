@@ -650,7 +650,7 @@ c.querySelector('.prev').onclick=()=>{go(i-1);play()};c.querySelector('.next').o
 c.addEventListener('mouseenter',()=>hov=true);c.addEventListener('mouseleave',()=>hov=false);
 let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
 play();window.addEventListener('hashchange',()=>{if(location.hash==='#dogadjaji'){go(0);play()}})}}
-{const el=document.getElementById('wadata');if(el){const D=JSON.parse(el.textContent);const K='onb_wa1';let C;try{C=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!C)C=D.c;
+{const el=document.getElementById('wadata');if(el){const D=JSON.parse(el.textContent);let hh=0;for(const ch of el.textContent)hh=(hh*31+ch.charCodeAt(0))|0;const K='onb_wa_'+(hh>>>0).toString(36);try{Object.keys(localStorage).forEach(k=>{if(k.startsWith('onb_wa')&&k!==K)localStorage.removeItem(k)})}catch(e){}let C;try{C=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!C)C=D.c;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}};let cur=0,flt='all',q='';
 const $=id=>document.getElementById(id),W=$('wa'),L=$('walist'),B=$('wab'),H=$('wah'),I=$('wai'),F=$('waform'),IN=$('wain');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const now=()=>new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
