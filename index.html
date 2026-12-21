@@ -865,7 +865,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const fmt=n=>Number(n).toLocaleString('de-CH').replace(/’/g,'.').replace(/'/g,'.');
 const VN={oprema:'Oprema',delovi:'Delovi',nekretnine:'Poslovni prostor',posao:'Posao',tender:'Tender'};
 const ini=n=>(n||'?').replace(/\b(AG|GmbH|SA|Sàrl|SARL|KLG|KG|S\.A\.|Ltd)\b/g,'').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json').then(r=>r.json()),fetch('ch_oglasi.json').then(r=>r.json())]);F=a;O=b;
+let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json?v=1797865672').then(r=>r.json()),fetch('ch_oglasi.json?v=1797865672').then(r=>r.json())]);F=a;O=b;
  const byD={};O.o.forEach((o,i)=>{(byD[o.dm]=byD[o.dm]||[]).push(i)});F.byN={};F.f.forEach((f,i)=>{f.ol=f.dm?(byD[f.dm]||[]):[];F.byN[f.n]=i});
  $('chkf').textContent=fmt(F.f.length);$('chko').textContent=fmt(O.o.length);$('chkd').textContent=O.dat.slice(0,6);setup();render()}catch(e){$('chcount').textContent='Podaci se nisu učitali. Osvežite stranicu.';LP=null}loading=false})());
 const opts=(el,first,arr)=>{el.innerHTML='<option value="">'+first+'</option>'+arr.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(v)+(n?' ('+n+')':'')+'</option>').join('')};
