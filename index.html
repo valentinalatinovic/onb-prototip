@@ -865,7 +865,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const fmt=n=>Number(n).toLocaleString('de-CH').replace(/’/g,'.').replace(/'/g,'.');
 const VN={oprema:'Oprema',delovi:'Delovi',nekretnine:'Poslovni prostor',posao:'Posao',tender:'Tender'};
 const ini=n=>(n||'?').replace(/\b(AG|GmbH|SA|Sàrl|SARL|KLG|KG|S\.A\.|Ltd)\b/g,'').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json?v=1797865672').then(r=>r.json()),fetch('ch_oglasi.json?v=1797865672').then(r=>r.json())]);F=a;O=b;
+let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json?v=1797865862').then(r=>r.json()),fetch('ch_oglasi.json?v=1797865862').then(r=>r.json())]);F=a;O=b;
  const byD={};O.o.forEach((o,i)=>{(byD[o.dm]=byD[o.dm]||[]).push(i)});F.byN={};F.f.forEach((f,i)=>{f.ol=f.dm?(byD[f.dm]||[]):[];F.byN[f.n]=i});
  $('chkf').textContent=fmt(F.f.length);$('chko').textContent=fmt(O.o.length);$('chkd').textContent=O.dat.slice(0,6);setup();render()}catch(e){$('chcount').textContent='Podaci se nisu učitali. Osvežite stranicu.';LP=null}loading=false})());
 const opts=(el,first,arr)=>{el.innerHTML='<option value="">'+first+'</option>'+arr.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(v)+(n?' ('+n+')':'')+'</option>').join('')};
@@ -944,18 +944,22 @@ function draw(){const z=vb[2]/1000*Math.max(1,600/Math.max(1,(document.querySele
  $('#okempty').hidden=res.length>0;$('#okr2').textContent=S.r+' km'}
 function paint(){document.querySelectorAll('.ok-fc path').forEach(p=>p.classList.toggle('on',S.cc.has(p.id.slice(4))));document.querySelectorAll('.ok-lb').forEach(t=>t.classList.toggle('off',!S.cc.has(t.dataset.lb)));
  document.querySelectorAll('.ok-chips [data-cc]').forEach(b=>b.dataset.cc!=='*'&&b.classList.toggle('on',S.cc.has(b.dataset.cc)));draw()}
+const CAP={DE:'München',AT:'Wien',CH:'Zürich',SI:'Ljubljana',HR:'Zagreb',BA:'Sarajevo',RS:'Beograd',ME:'Podgorica',MK:'Skopje'};
+function setC(c){const sel=$('#okcity'),o=[...sel.options].find(o=>o.textContent===CAP[c]+' ('+c+')')||[...sel.options].find(o=>o.textContent.endsWith('('+c+')'));if(o){sel.value=o.value;[S.la,S.lo]=o.value.split(',').map(Number)}}
+function ensure(){const ok=F.filter(f=>S.cc.has(f.cc)&&(!S.cat||f.c===S.cat)&&(!S.p||f.p));if(!ok.length)return;if(ok.some(f=>km(S.la,S.lo,f.la,f.lo)<=S.r))return;
+ const n=ok.reduce((a,f)=>{const d=km(S.la,S.lo,f.la,f.lo);return d<a[0]?[d,f]:a},[1e9,null]);S.r=Math.min(400,Math.max(S.r,Math.ceil((n[0]+10)/25)*25));$('#okrange').value=S.r;if(n[0]>S.r){S.la=n[1].la;S.lo=n[1].lo}draw();fitCircle()}
 document.querySelector('.ok-chips').addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(!b)return;const c=b.dataset.cc;
  const all=S.cc.size===Object.keys(g.b).length;
  if(c==='*')S.cc=new Set(Object.keys(g.b));else if(all)S.cc=new Set([c]);else if(S.cc.has(c)&&S.cc.size>1)S.cc.delete(c);else S.cc.add(c);
- if(c!=='*'&&S.cc.has(c)){const near=F.reduce((a,f)=>{const d=km(S.la,S.lo,f.la,f.lo);return d<a[0]?[d,f]:a},[1e9,null])[1];if(!near||!S.cc.has(near.cc)){const f=F.find(f=>f.cc===c);S.la=f.la;S.lo=f.lo;const o=[...$('#okcity').options].find(o=>o.value===f.la+','+f.lo);if(o)$('#okcity').value=o.value}}
- paint();fitSel()});
+ if(c!=='*'&&S.cc.has(c))setC(c);
+ paint();fitSel();if(c!=='*'&&S.cc.size===1)setTimeout(fitCircle,700)});
 const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);const q=pt(e);[S.la,S.lo]=U(q.x,q.y);draw()});
 svg.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);[S.la,S.lo]=U(q.x,q.y);draw()});svg.addEventListener('pointerup',()=>drag=false);
 $('#okrange').addEventListener('input',e=>{S.r=+e.target.value;draw()});
 document.querySelector('.ok-q').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;S.r=+b.dataset.km;$('#okrange').value=S.r;draw();fitCircle()});
-$('#okcity').addEventListener('change',e=>{[S.la,S.lo]=e.target.value.split(',').map(Number);draw();fitCircle()});
-$('#okcat').addEventListener('change',e=>{S.cat=e.target.value;draw()});$('#okp').addEventListener('change',e=>{S.p=e.target.checked;draw()});
+$('#okcity').addEventListener('change',e=>{[S.la,S.lo]=e.target.value.split(',').map(Number);const m=e.target.selectedOptions[0].textContent.match(/\((\w\w)\)$/);if(m&&!S.cc.has(m[1])){S.cc.add(m[1]);paint()}draw();fitCircle()});
+$('#okcat').addEventListener('change',e=>{S.cat=e.target.value;draw();ensure()});$('#okp').addEventListener('change',e=>{S.p=e.target.checked;draw();ensure()});
 $('#okfit').onclick=fitCircle;$('#okall').onclick=fitSel;
 $('#oklist').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;S.hl=S.hl===+b.dataset.i?-1:+b.dataset.i;draw()});
 const tip=$('#oktip'),mp=document.querySelector('.ok-map');
