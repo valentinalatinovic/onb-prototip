@@ -860,13 +860,15 @@ pg.addEventListener('click',e=>{const ch=e.target.closest('[data-pv]');if(ch){v=
  const p=e.target.closest('[data-pp]');if(p){if(p.textContent.startsWith('Otvori')){location.hash='#onb360';return}window.onbPreq&&window.onbPreq(p.dataset.pp,p)}});
 Z.addEventListener('change',run);D.addEventListener('change',run)}}
 
+{const hasP=a=>/\d[\d.,]*\s?(€|EUR|KM|CHF|RSD|din)/.test(a.innerText||a.textContent);const ps=new Set();document.querySelectorAll('article.listing-card').forEach(a=>ps.add(a.parentElement));ps.forEach(p=>{const L=[...p.children];const s=L.map((e,i)=>[e,i,e.matches('article.listing-card')&&hasP(e)?0:1]);if(!s.some(x=>x[0].matches('article.listing-card')))return;s.sort((x,y)=>x[2]-y[2]||x[1]-y[1]).forEach(x=>p.appendChild(x[0]))})}
+
 {const P=document.getElementById('svajcarska');if(P){let F=null,O=null,tab='f',vr='',lim=24,loading=false;const $=i=>document.getElementById(i),G=$('chgrid');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n).toLocaleString('de-CH').replace(/’/g,'.').replace(/'/g,'.');
 const VN={oprema:'Oprema',delovi:'Delovi',nekretnine:'Poslovni prostor',posao:'Posao',tender:'Tender'};
 const ini=n=>(n||'?').replace(/\b(AG|GmbH|SA|Sàrl|SARL|KLG|KG|S\.A\.|Ltd)\b/g,'').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json?v=1797866303').then(r=>r.json()),fetch('ch_oglasi.json?v=1797866303').then(r=>r.json())]);F=a;O=b;
- const byD={};O.o.forEach((o,i)=>{(byD[o.dm]=byD[o.dm]||[]).push(i)});F.byN={};F.f.forEach((f,i)=>{f.ol=f.dm?(byD[f.dm]||[]):[];F.byN[f.n]=i});
+let LP=null;const load=()=>LP||(LP=(async()=>{loading=true;try{const[a,b]=await Promise.all([fetch('ch_firme.json?v=1797866771').then(r=>r.json()),fetch('ch_oglasi.json?v=1797866771').then(r=>r.json())]);F=a;O=b;
+ const hp=o=>/[1-9]/.test(o.p||'')?0:1;O.o=O.o.map((o,i)=>[o,i]).sort((x,y)=>hp(x[0])-hp(y[0])||x[1]-y[1]).map(x=>x[0]);const byD={};O.o.forEach((o,i)=>{(byD[o.dm]=byD[o.dm]||[]).push(i)});F.byN={};F.f.forEach((f,i)=>{f.ol=f.dm?(byD[f.dm]||[]):[];F.byN[f.n]=i});
  $('chkf').textContent=fmt(F.f.length);$('chko').textContent=fmt(O.o.length);$('chkd').textContent=O.dat.slice(0,6);setup();render()}catch(e){$('chcount').textContent='Podaci se nisu učitali. Osvežite stranicu.';LP=null}loading=false})());
 const opts=(el,first,arr)=>{el.innerHTML='<option value="">'+first+'</option>'+arr.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(v)+(n?' ('+n+')':'')+'</option>').join('')};
 const cnt=(arr,fn)=>{const m={};arr.forEach(x=>{const k=fn(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
